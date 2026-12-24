@@ -279,11 +279,15 @@ function renderSample(container) {
     return;
   }
 
-  const paragraphs = book.excerpt.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+  const paragraphs = book.excerpt.map(function (p) {
+    return /^<(ul|div)/.test(p) ? p : "<p>" + p + "</p>";   // lists and blocks stand on their own
+  }).join("");
   container.innerHTML =
     '<p class="guide-eyebrow">Oxford Bean Publishing — A Sample</p>' +
     "<h1>" + book.title + (book.subtitle ? ": " + book.subtitle : "") + "</h1>" +
     '<p class="guide-author">by ' + book.author + "</p>" +
+    (book.excerptNote ? '<p class="guide-missing"><em>' + book.excerptNote + "</em></p>" : "") +
+    (book.excerptTitle ? '<h2 class="sample-title">' + book.excerptTitle + "</h2>" : "") +
     '<div class="sample-text">' + paragraphs + "</div>" +
     '<p><a href="towle.html#book-' + book.slug + '">&larr; Back to the book</a></p>';
 }
