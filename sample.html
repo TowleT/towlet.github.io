@@ -45,11 +45,21 @@
     main ul { list-style: none; margin-top: 12px; }
     main ul li { margin-bottom: 10px; }
 
+    .sample-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px; font-weight: 400; line-height: 1.25; margin: 0 0 20px;
+    }
     .sample-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 20px; line-height: 1.75; color: var(--ink);
     }
     .sample-text p { margin-bottom: 22px; }
+    .sample-text ul { list-style: disc; margin: 0 0 22px; padding-left: 26px; }
+    .sample-text .sample-log {
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; line-height: 1.7;
+      background: var(--cream); border-left: 3px solid var(--amber);
+      padding: 16px 20px; margin-bottom: 22px; overflow-wrap: anywhere;
+    }
     .sample-text p:first-of-type::first-letter {
       font-size: 54px; line-height: 0.8; float: left;
       padding: 6px 8px 0 0; color: var(--amber);
